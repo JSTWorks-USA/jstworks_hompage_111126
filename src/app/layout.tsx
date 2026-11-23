@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { BASE_OPEN_GRAPH, BRAND_NAME, COMPANY_NAME_KO, HOME_TITLE, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_URL, TITLE_TEMPLATE, jsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { BASE_OPEN_GRAPH, BRAND_NAME, COMPANY_NAME_KO, HOME_TITLE, META_DESCRIPTION, SITE_KEYWORDS, SITE_URL, TITLE_TEMPLATE, jsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { T } from "@/lib/i18n";
 import { LANG_INIT_SCRIPT } from "@/lib/language-init";
 import { inter, nanumGothic } from "./fonts";
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   // 제목(검색 결과·브라우저 탭): 홈은 HOME_TITLE, 하위 페이지는 "페이지명 | 조슈아트리웍스"
   title: { default: HOME_TITLE, template: TITLE_TEMPLATE },
-  description: SITE_DESCRIPTION,
+  description: META_DESCRIPTION,
   applicationName: BRAND_NAME,
   keywords: SITE_KEYWORDS,
   authors: [{ name: COMPANY_NAME_KO, url: SITE_URL }],
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
     ...BASE_OPEN_GRAPH,
     url: "/",
     title: HOME_TITLE,
-    description: SITE_DESCRIPTION,
+    description: META_DESCRIPTION,
   },
-  twitter: { card: "summary_large_image", title: HOME_TITLE, description: SITE_DESCRIPTION },
+  twitter: { card: "summary_large_image", title: HOME_TITLE, description: META_DESCRIPTION },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   formatDetection: { telephone: false, address: false, email: false },
 };

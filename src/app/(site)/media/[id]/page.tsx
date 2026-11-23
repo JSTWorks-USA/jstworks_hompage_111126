@@ -23,8 +23,8 @@ export function generateStaticParams() {
   return NEWS.map((item) => ({ id: String(item.id) }));
 }
 
-/** 검색 결과·링크 공유 미리보기에 쓰는 글 요약 (본문 앞부분) */
-const summaryOf = (item: (typeof NEWS)[number]) => articlePreview(item.slug, item.body, 150);
+/** 검색 결과·링크 공유 미리보기에 쓰는 글 요약 (본문 앞부분, 끝의 "…" 포함 80자 이내) */
+const summaryOf = (item: (typeof NEWS)[number]) => articlePreview(item.slug, item.body, 79);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
@@ -32,9 +32,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!item) return {};
   const description = summaryOf(item);
   const path = articlePath(item);
-  // 제목: "기사 제목 | 조슈아트리웍스" (레이아웃의 TITLE_TEMPLATE)
+  // 제목: "기사 제목 | 조슈아트리웍스" (레이아웃의 TITLE_TEMPLATE). 합쳐서 40자를 넘으면 기사 제목만 씁니다
+  const titled = `${item.title} | ${BRAND_NAME}`;
   return {
-    title: item.title,
+    title: titled.length <= 40 ? item.title : { absolute: item.title },
     description,
     alternates: { canonical: path },
     openGraph: {

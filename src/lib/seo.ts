@@ -16,14 +16,22 @@ export const SITE_NAME = "Joshua Tree WORKS";
  * 네이버·구글에서 회사명으로 검색할 때 이 이름과 아래 다른 이름들로 같은 회사임을 알아봅니다.
  */
 export const BRAND_NAME = "조슈아트리웍스";
-/** 홈 제목(검색 결과 제목·브라우저 탭) */
-export const HOME_TITLE = "조슈아트리웍스(JSTWorks) | Joshua Tree Works - 미국향 커머스 플랫폼";
+/**
+ * 검색 결과에 보이는 문구 길이: 네이버 서치어드바이저 권장에 맞춰 제목은 40자, 설명은 80자 이내로 씁니다.
+ * (넘으면 검색 결과에서 잘리고, 서치어드바이저 "URL 검사"에 주의 표시가 뜹니다)
+ */
+/** 홈 제목(검색 결과 제목·브라우저 탭). 31자 */
+export const HOME_TITLE = "조슈아트리웍스(JSTWorks) - 미국향 커머스 플랫폼";
 /** 하위 페이지 제목 형식: "People | 조슈아트리웍스" */
 export const TITLE_TEMPLATE = `%s | ${BRAND_NAME}`;
 export const COMPANY_NAME_KO = "조슈아트리웍스 주식회사";
 export const COMPANY_NAME_EN = "Joshua Tree Works CO., Ltd.";
 
-/** 사이트 전체 설명(검색 결과 아래 문구·링크 공유 미리보기·AI 요약에 쓰입니다) */
+/** 검색 결과·링크 공유 미리보기에 보이는 홈 설명. 78자 (80자 이내) */
+export const META_DESCRIPTION =
+  "조슈아트리웍스(JSTWorks, Joshua Tree Works)는 한국 브랜드 독점영업권과 자사 IP를 결합한 미국향 커머스 플랫폼입니다.";
+
+/** 회사 전체 소개(긴 글). 구조화 데이터(JSON-LD)·llms.txt·RSS 처럼 길이 제한이 없는 곳에 씁니다 */
 export const SITE_DESCRIPTION =
   "조슈아트리웍스(JSTWorks, Joshua Tree Works)는 검증된 한국 브랜드의 미국 독점영업권과 자사 IP(K-GANADA™, 젠틀복스)를 결합한 미국향 커머스 플랫폼입니다. 서울 본사와 미국 캘리포니아 얼바인 법인(H&H USA LLC)이 함께 K-Play·K-Living·K-Beauty 제품을 미국 시장에 선보입니다.";
 
@@ -50,7 +58,7 @@ export const SITE_KEYWORDS = [
 export const PAGE_SEO = {
   about: {
     title: "About",
-    description: SITE_DESCRIPTION,
+    description: META_DESCRIPTION,
   },
   people: {
     title: "People",
@@ -59,8 +67,7 @@ export const PAGE_SEO = {
   },
   business: {
     title: "Business",
-    description:
-      "조슈아트리웍스의 비즈니스: 자사 IP 젠틀복스(Gentle Vox)와 타사 제품 독점영업권(삼익제약 요리엔 정수기 등)을 K-Play·K-Living·K-Beauty·K-Apparel·K-Charm·K-Food 카테고리로 소개합니다.",
+    description: "자사 IP 젠틀복스와 요리엔 정수기·제오니스·제우스 III 미국 독점영업권 등 조슈아트리웍스의 사업을 소개합니다.",
   },
   media: {
     title: "Media",
@@ -68,7 +75,7 @@ export const PAGE_SEO = {
   },
   contact: {
     title: "Contact",
-    description: `조슈아트리웍스 연락처와 오시는 길. 한국 본사(서울시 강남구 역삼로26길 5)와 미국 법인 H&H USA LLC(17595 Harvard Ave, Suite C, Irvine, CA 92614). 문의: ${CONTACT_EMAIL}`,
+    description: `조슈아트리웍스 연락처와 오시는 길: 서울 강남구 본사, 미국 얼바인 법인 H&H USA LLC. 문의 ${CONTACT_EMAIL}`,
   },
 } as const;
 
