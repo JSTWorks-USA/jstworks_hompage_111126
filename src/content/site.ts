@@ -142,7 +142,6 @@ function sortByDateDesc<T extends { date: string }>(items: T[]): T[] {
 export type IpStatus = "registered" | "filed" | "planned" | "certified";
 export type IpItem = {
   status: IpStatus;
-  badge: string;
   title: string;
   date: string;
   /** A4 문서 이미지 자리 표시 문구 (이미지가 오면 image에 경로를 넣습니다) */
@@ -159,7 +158,6 @@ export type IpItem = {
 const IP_ITEMS_RAW: IpItem[] = [
   {
     status: "registered",
-    badge: "특허 등록",
     title: "아티스트 굿즈",
     date: "2026.08.26",
     document: "한국 특허증 이미지 자리",
@@ -168,7 +166,6 @@ const IP_ITEMS_RAW: IpItem[] = [
   },
   {
     status: "filed",
-    badge: "특허 출원",
     title: "캐릭터 굿즈",
     date: "2026.08.06",
     document: "한국 특허 출원서 이미지 자리",
@@ -176,7 +173,6 @@ const IP_ITEMS_RAW: IpItem[] = [
   },
   {
     status: "filed",
-    badge: "USPTO 상표 출원",
     title: "K-GANADA™ 4건",
     date: "2026.06.08",
     document: "USPTO 상표 출원 접수증 이미지 자리",
@@ -184,16 +180,15 @@ const IP_ITEMS_RAW: IpItem[] = [
     note: [""],
   },
   {
-    status: "planned",
-    badge: "예정",
-    title: "PCT 국제특허",
-    date: "2027.01.08",
-    // 아직 출원 전이라 서류 사진 대신 "예정중"만 보여 줍니다(아이콘 없음)
-    document: "예정중",
+    status: "certified",
+    title: "기업부설연구소",
+    // 인정서 발급일 (신청일 2026.11.19)
+    date: "2026.11.26",
+    document: "기업부설연구소 인정서 이미지 자리",
+    image: "/images/certificates/research-institute-recognition.webp",
   },
   {
     status: "certified",
-    badge: "정회원",
     title: "벤처기업협회",
     date: "2026.10.06",
     document: "벤처기업협회 회원증 이미지 자리",

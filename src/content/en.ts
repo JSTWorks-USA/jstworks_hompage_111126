@@ -60,22 +60,17 @@ export const EN: Record<string, string> = {
   /* ───────── 홈: 특허·상표권 ───────── */
   "특허와 상표권, 인증": "Patents, trademarks, and certifications",
   "특허, 상표권, 인증": "Patents, trademarks, and certifications",
-  "특허 등록": "Patent granted",
-  "특허 출원": "Patent filed",
-  "USPTO 상표 출원": "USPTO trademark filed",
-  "예정": "Planned",
-  "정회원": "Full member",
   "아티스트 굿즈": "Artist Goods",
   "캐릭터 굿즈": "Character Goods",
   "K-GANADA™ 4건": "K-GANADA™ (4 marks)",
-  "PCT 국제특허": "PCT International Patent",
   "벤처기업협회": "Korea Venture Business Association",
+  "기업부설연구소": "Corporate R&D Center",
   // 서류 사진 설명(alt): 사진이 들어간 칸은 site.ts 의 document 에서 " 이미지 자리"를 뗀 문구가 사진 설명이 됩니다
   "한국 특허증": "Korean patent certificate",
   "벤처기업협회 회원증": "Korea Venture Business Association membership certificate",
   "USPTO 상표 출원 접수증": "USPTO trademark filing receipt",
   "한국 특허 출원서": "Korean patent application",
-  "예정중": "Scheduled",
+  "기업부설연구소 인정서": "Corporate R&D Center recognition certificate",
 
   /* ───────── People ───────── */
   "구성원": "Our people",

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { HeroNightSky } from "@/components/home/hero-night-sky";
 import { HistoryRoots } from "@/components/home/history-roots";
-import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -12,7 +11,7 @@ import {
 import { SectionHeader } from "@/components/ui/section-header";
 import { LocalizedImage, Region } from "@/components/localized";
 import { Container, Placeholder } from "@/components/site-ui";
-import { IP_ITEMS, type IpStatus } from "@/content/site";
+import { IP_ITEMS } from "@/content/site";
 import { T } from "@/lib/i18n";
 import { PAGE_SEO } from "@/lib/seo";
 
@@ -21,13 +20,6 @@ export const metadata: Metadata = {
   description: PAGE_SEO.about.description,
   // RSS(보도·소식)도 알려 둡니다. 네이버 서치어드바이저 등이 /rss.xml 을 찾습니다
   alternates: { canonical: "/", types: { "application/rss+xml": "/rss.xml" } },
-};
-
-const ipBadgeVariant: Record<IpStatus, "primary" | "outline" | "default"> = {
-  registered: "primary",
-  filed: "outline",
-  planned: "default",
-  certified: "default",
 };
 
 export default function AboutPage() {
@@ -66,20 +58,12 @@ export default function AboutPage() {
                       />
                     )}
                   </div>
-                  <CardHeader className="gap-2 space-y-0 p-3 md:p-4">
-                    <CardTitle className="text-[0.9375rem] leading-snug font-medium break-keep">
+                  {/* 이름(왼쪽)과 날짜(오른쪽)를 한 줄에. 카드가 좁아 한 줄에 다 안 들어가면 날짜가 다음 줄 오른쪽으로 내려갑니다 */}
+                  <CardHeader className="flex-row flex-wrap items-baseline justify-between gap-x-2 gap-y-1 space-y-0 p-3 md:p-4">
+                    <CardTitle className="text-[0.9375rem] leading-snug font-semibold break-keep">
                       <T>{ip.title}</T>
                     </CardTitle>
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
-                      {/* 영어는 배지 글이 길어("USPTO trademark filed") 좁은 카드 폭을 넘으므로 글자를 조금 줄이고(한국어는 그대로),
-                          그래도 모자라면 배지 안에서 줄을 바꿔 테두리 밖으로 넘치지 않게 합니다(Badge 의 wrap 크기) */}
-                      <Badge variant={ipBadgeVariant[ip.status]} size="wrap">
-                        <T>{ip.badge}</T>
-                      </Badge>
-                      <CardDescription className="text-[0.8125rem] tabular-nums">
-                        {ip.date}
-                      </CardDescription>
-                    </div>
+                    <CardDescription className="ml-auto text-sm tabular-nums">{ip.date}</CardDescription>
                   </CardHeader>
                   {ip.note?.some(Boolean) && (
                     <CardContent className="p-3 pt-0 md:p-4 md:pt-0">
