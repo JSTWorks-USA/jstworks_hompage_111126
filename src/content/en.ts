@@ -200,6 +200,7 @@ export const EN: Record<string, string> = {
   "K-GANADA™ 미국 상표 출원": "K-GANADA™ US Trademark Filed",
   // 대표 사진 설명(alt)
   "K-GANADA™ 로고": "K-GANADA™ logo",
+  "H&H USA 로고": "H&H USA logo",
   "특허증 제10-3012294호": "Patent Certificate No. 10-3012294",
   "밤하늘을 배경으로 횃불을 든 자유의 여신상과 옛 미국 문서": "The Statue of Liberty holding her torch against a night sky, with an old American document",
 
