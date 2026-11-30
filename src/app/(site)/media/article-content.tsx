@@ -2,7 +2,7 @@ import { ArrowUpRightIcon } from "@/components/icons";
 import { LocalizedImage } from "@/components/localized";
 import { Badge } from "@/components/ui/badge";
 import type { NewsItem } from "@/content/site";
-import { NEWS_SUMMARY_EN } from "@/content/en";
+import { NEWS_BODY_EN, NEWS_SUMMARY_EN } from "@/content/en";
 import { T, keepWords } from "@/lib/i18n";
 import { ArticleBody, readArticleMarkdown } from "./article-body";
 import { NewsCover } from "./news-cover";
@@ -17,6 +17,11 @@ export function ArticleContent({ item, heading = "h1" }: { item: NewsItem; headi
   const Title = heading;
   // 본문 마크다운(src/content/news/<slug>.md)이 있으면 블로그 본문으로, 없으면 body 단락으로 보여 줍니다.
   const markdown = readArticleMarkdown(item.slug);
+  // 영어 본문(<slug>.en.md 또는 en.ts 의 NEWS_BODY_EN)이 있는 글은 영문 화면에서 한국어 본문 대신
+  // 영어 본문을 보여 줍니다(요약·"한국어로만" 안내 없음)
+  const markdownEn = readArticleMarkdown(item.slug, "en");
+  const bodyEn = NEWS_BODY_EN[item.id];
+  const hasEnglish = Boolean(markdownEn || bodyEn);
 
   return (
     <div className="flex flex-col gap-8">
@@ -62,7 +67,7 @@ export function ArticleContent({ item, heading = "h1" }: { item: NewsItem; headi
         ))}
 
       {/* 영어(EN) 화면: 본문은 한국어로만 있어, 영어 요약과 안내를 본문 위에 둡니다 */}
-      {NEWS_SUMMARY_EN[item.id] && (
+      {!hasEnglish && NEWS_SUMMARY_EN[item.id] && (
         <div data-l="en" lang="en" className="flex flex-col gap-3 rounded-xl bg-secondary px-5 py-4">
           <p className="m-0 text-[0.9375rem] leading-[1.75]">{keepWords(NEWS_SUMMARY_EN[item.id])}</p>
           <p className="m-0 type-meta text-muted-foreground">The full article below is available in Korean only.</p>
@@ -70,12 +75,27 @@ export function ArticleContent({ item, heading = "h1" }: { item: NewsItem; headi
       )}
 
       {markdown ? (
-        <ArticleBody markdown={markdown} />
+        <div data-l={hasEnglish ? "ko" : undefined}>
+          <ArticleBody markdown={markdown} />
+        </div>
       ) : (
-        <div className="flex flex-col gap-5 text-[0.9375rem] leading-[1.75] break-keep">
+        <div data-l={hasEnglish ? "ko" : undefined} className="flex flex-col gap-5 text-[0.9375rem] leading-[1.75] break-keep">
           {item.body.map((paragraph) => (
             <p key={paragraph} className="m-0">
               {paragraph}
+            </p>
+          ))}
+        </div>
+      )}
+      {markdownEn ? (
+        <div data-l="en" lang="en">
+          <ArticleBody markdown={markdownEn} />
+        </div>
+      ) : bodyEn && (
+        <div data-l="en" lang="en" className="flex flex-col gap-5 text-[0.9375rem] leading-[1.75]">
+          {bodyEn.map((paragraph) => (
+            <p key={paragraph} className="m-0">
+              {keepWords(paragraph)}
             </p>
           ))}
         </div>

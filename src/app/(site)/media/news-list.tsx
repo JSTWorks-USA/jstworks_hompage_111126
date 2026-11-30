@@ -5,7 +5,7 @@ import { useEffect, useState, useSyncExternalStore, type MouseEvent, type ReactN
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { NewsItem, NewsKind } from "@/content/site";
-import { NEWS_SUMMARY_EN } from "@/content/en";
+import { NEWS_BODY_EN, NEWS_SUMMARY_EN } from "@/content/en";
 import { Bi, T } from "@/lib/i18n";
 import { useT } from "@/lib/language";
 import { ArticleModal } from "./article-modal";
@@ -17,7 +17,8 @@ const FILTERS: Filter[] = ["전체", "보도", "소식"];
 /** 처음에 보여 주는 글 수, 더보기를 누를 때마다 늘어나는 수 */
 const PAGE_SIZE = 10;
 
-export type FeedItem = NewsItem & { preview: string };
+/** preview: 본문 앞부분, previewEn: 영어 본문 파일(<slug>.en.md)이 있으면 그 앞부분 */
+export type FeedItem = NewsItem & { preview: string; previewEn?: string };
 
 /** 주소(?type=)를 바꾼 뒤 화면에 알리는 이벤트 (replaceState 는 popstate 를 내지 않습니다) */
 const FILTER_CHANGE = "media-filter-change";
@@ -62,7 +63,11 @@ function FeedCard({ item, onOpen }: { item: FeedItem; onOpen: (event: MouseEvent
           </h2>
           {/* 본문 앞부분: 세 줄까지, 아래로 갈수록 흐려집니다 */}
           <p className="m-0 line-clamp-3 max-w-[52rem] text-[0.9375rem] leading-[1.75] break-keep text-foreground [mask-image:linear-gradient(to_bottom,black_45%,transparent)]">
-            {NEWS_SUMMARY_EN[item.id] ? <Bi ko={item.preview} en={NEWS_SUMMARY_EN[item.id]} /> : item.preview}
+            {(() => {
+              // 영어 본문이 있는 글은 그 본문 앞부분, 없으면 영어 요약을 영문 화면에 보여 줍니다
+              const english = item.previewEn ?? NEWS_BODY_EN[item.id]?.join(" ") ?? NEWS_SUMMARY_EN[item.id];
+              return english ? <Bi ko={item.preview} en={english} /> : item.preview;
+            })()}
           </p>
         </div>
         {item.cover && (

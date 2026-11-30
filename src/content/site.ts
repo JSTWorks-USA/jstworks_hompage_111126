@@ -434,6 +434,28 @@ export type NewsItem = {
 /** 작성 순서는 상관없습니다. 화면에는 아래 NEWS(날짜순)를 씁니다. */
 const NEWS_ITEMS: NewsItem[] = [
   {
+    // 기업부설연구소 인정서 발급일(2026.11.26). 사진은 About 페이지 "기업부설연구소" 카드와 같은 인정서입니다.
+    // 영어 본문은 en.ts 의 NEWS_BODY_EN[8] 에 있습니다.
+    id: 8,
+    slug: "research-institute-opened",
+    date: "2026.11.26",
+    kind: "소식",
+    title: "조슈아트리웍스, 기업부설연구소를 열었습니다",
+    source: "JSTWorks",
+    cover: {
+      src: "/images/certificates/research-institute-recognition.webp",
+      width: 283,
+      height: 400,
+      alt: "기업부설연구소 인정서",
+      fit: "contain",
+    },
+    body: [
+      "조슈아트리웍스가 기업부설연구소 인정을 받았습니다.",
+      "지금까지는 좋은 K-컬처 상품을 세계에 알리는 데 힘써 왔습니다. 이제는 연구소와 함께 세상에 없던 K-컬처 경험을 직접 만들어 가겠습니다.",
+      "한국의 이야기가 담긴 제품이 누군가의 일상이 될 때까지, 조슈아트리웍스는 기술과 문화를 잇는 일에 최선을 다하겠습니다.",
+    ],
+  },
+  {
     // 연혁 2026.03.17 "미국법인설립 (캘리포니아 얼바인)"과 같은 날짜입니다.
     id: 7,
     slug: "us-corporation-founded",
@@ -471,8 +493,9 @@ const NEWS_ITEMS: NewsItem[] = [
     slug: "artist-goods-patent",
     date: "2026.08.26",
     kind: "소식",
-    title: "아티스트 굿즈 특허 등록",
+    title: "조슈아트리웍스, 아티스트 굿즈 특허를 등록했습니다",
     source: "JSTWorks",
+    // 영어 본문은 en.ts 의 NEWS_BODY_EN[3] 에 있습니다.
     // 특허증 제10-3012294호 (가수의 음원과 연동되는 물품을 이용한 가수 이벤트 영상 제공 방법)
     cover: {
       src: "/images/certificates/patent-10-3012294.webp",
@@ -482,8 +505,9 @@ const NEWS_ITEMS: NewsItem[] = [
       fit: "contain",
     },
     body: [
-      "조슈아트리웍스가 아티스트 굿즈 특허를 등록했습니다.",
-      "2026년 1월에 출원한 특허로, 같은 해 8월 등록을 마쳤습니다.",
+      "조슈아트리웍스가 아티스트 굿즈 관련 특허를 등록했습니다.",
+      "팬에게 굿즈는 좋아하는 아티스트와 나를 이어 주는 연결고리입니다. 이번 특허는 아티스트의 음악과 굿즈를 하나로 이어, 그 연결을 더 깊게 만들고자 하는 고민에서 시작됐습니다.",
+      "이제 굿즈는 소장하는 데서 그치지 않고 직접 경험하는 것이 됩니다. 전 세계 팬들이 K-아티스트를 더 가까이 느낄 수 있도록, 조슈아트리웍스가 함께하겠습니다.",
     ],
   },
   {

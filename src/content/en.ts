@@ -193,6 +193,8 @@ export const EN: Record<string, string> = {
   "“피규어가 이름 불러줘요”…조슈아트리웍스, 팬덤 굿즈 특허":
     "“The Figure Calls Your Name”: Joshua Tree Works Patents Fandom Goods",
   "아티스트 굿즈 특허 등록": "Artist Goods Patent Granted",
+  "조슈아트리웍스, 아티스트 굿즈 특허를 등록했습니다": "Joshua Tree Works Registers Patent for Artist Merchandise",
+  "조슈아트리웍스, 기업부설연구소를 열었습니다": "Joshua Tree Works Opens Its Corporate R&D Center",
   "삼익제약, 프리미엄 정수기 '요리엔 샤블리' 미국 첫 수출":
     "Samik Pharmaceutical Ships Premium Water Purifier 'YORIEN Chablis' to the US for the First Time",
   "K-GANADA™ 미국 상표 출원": "K-GANADA™ US Trademark Filed",
@@ -238,10 +240,25 @@ export const EN: Record<string, string> = {
  * Media 글의 영어 요약 (글 번호별). 목록의 본문 앞부분 자리와 글 보기 맨 위에 보입니다.
  * 본문 전체는 한국어로 둡니다.
  */
+/**
+ * 영어 본문이 따로 있는 글 (글 번호 → 단락). 영문 화면에서는 한국어 본문 대신 이 본문을 보여 주고,
+ * Media 목록의 본문 앞부분도 이 글에서 가져옵니다(아래 요약 NEWS_SUMMARY_EN 은 쓰지 않음).
+ */
+export const NEWS_BODY_EN: Record<number, string[]> = {
+  8: [
+    "Joshua Tree Works has been officially recognized for its corporate research and development center.",
+    "Until now, we have focused on bringing great K-culture products to the world. With our new R&D center, we will go further and create K-culture experiences the world has never seen.",
+    "Until the stories of Korea become part of everyday life around the world, Joshua Tree Works will do its best to connect technology and culture.",
+  ],
+  3: [
+    "Joshua Tree Works has registered a patent for artist merchandise.",
+    "For fans, merchandise connects them to the artists they love. This patent came from a simple idea: to make that connection deeper by linking an artist's music with their merchandise.",
+    "Merchandise is no longer just something to collect. It is something to experience. Joshua Tree Works will keep working to bring fans around the world closer to K-artists.",
+  ],
+};
+
 export const NEWS_SUMMARY_EN: Record<number, string> = {
   7: "Joshua Tree Works has established its US subsidiary, H&H USA LLC, in Irvine, California. The subsidiary sells directly on major US channels such as Amazon, TikTok Shop, Shopify, and Etsy, manages the K-GANADA brand in the US, and helps Korean brands enter the American market—from export and customs to logistics and sales.",
   4: "Seoul Economic Network reported on Joshua Tree Works' fandom goods patents: figures verified by NFC that call the buyer by name and play birthday messages only for genuine owners. The first product, the smart audio toy Gentle Vox (K-GANADA edition), is set to launch in the US in 2027 through Amazon and pop-culture retailers such as Hot Topic and BoxLunch.",
-  3: "Joshua Tree Works has been granted a patent for artist goods. The patent, filed in January 2026, was registered in August of the same year.",
   2: "Medical Times reported the first US export of Samik Pharmaceutical's premium pitcher-type water purifier, YORIEN Chablis. Joshua Tree Works is the exclusive US sales and marketing partner, starting with Amazon and expanding step by step to premium kitchen retailers.",
-  1: "Joshua Tree Works has filed four K-GANADA™ trademark applications with the USPTO (Serial Nos. 99870826, 99870856, 99870920, and 99870958). The name comes from “ga-na-da,” the first letters of the Korean alphabet—a place where American consumers first meet Korean brands.",
 };

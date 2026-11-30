@@ -4,14 +4,15 @@ import Markdown, { type Components } from "react-markdown";
 import { T } from "@/lib/i18n";
 
 /**
- * 글 본문 마크다운: src/content/news/<slug>.md
+ * 글 본문 마크다운: src/content/news/<slug>.md (영어 본문은 <slug>.en.md)
  * 파일이 있으면 그 내용을 블로그 본문처럼 보여 주고, 없으면 null 을 돌려줍니다.
  * 제목·날짜·종류·대표 이미지는 site.ts 의 NEWS 에서 가져오므로, 마크다운에는 본문만 씁니다.
+ * 영어 본문 파일이 있는 글은 영문(EN) 화면에서 한국어 본문 대신 영어 본문을 보여 줍니다.
  */
-export function readArticleMarkdown(slug: string): string | null {
+export function readArticleMarkdown(slug: string, lang: "ko" | "en" = "ko"): string | null {
   // slug 는 site.ts 에 적힌 값만 들어옵니다(generateStaticParams). 경로 문자는 한 번 더 막습니다.
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
-  const file = join(process.cwd(), "src/content/news", `${slug}.md`);
+  const file = join(process.cwd(), "src/content/news", `${slug}${lang === "en" ? ".en" : ""}.md`);
   return existsSync(file) ? readFileSync(file, "utf8") : null;
 }
 
@@ -72,20 +73,30 @@ export function ArticleBody({ markdown }: { markdown: string }) {
  */
 export function articlePreview(slug: string, body: string[], length = 260): string {
   const markdown = readArticleMarkdown(slug);
-  const text = markdown
-    ? markdown
-        .split("\n")
-        .map((line) =>
-          line
-            .replace(/^#{1,6}\s+/, "")
-            .replace(/^>\s?/, "")
-            .replace(/^[-*]\s+/, "")
-            .replace(/\*\*(.+?)\*\*/g, "$1")
-            .replace(/\[(.+?)\]\(.+?\)/g, "$1")
-            .trim(),
-        )
-        .filter(Boolean)
-        .join(" ")
-    : body.join(" ");
-  return text.length > length ? `${text.slice(0, length).trimEnd()}…` : text;
+  return clip(markdown ? plainText(markdown) : body.join(" "), length);
 }
+
+/** 영어 본문 파일(<slug>.en.md)이 있는 글의 영어 앞부분. 파일이 없으면 undefined */
+export function articlePreviewEn(slug: string, length = 260): string | undefined {
+  const markdown = readArticleMarkdown(slug, "en");
+  return markdown ? clip(plainText(markdown), length) : undefined;
+}
+
+/** 마크다운 기호를 걷어 낸 한 줄 글 */
+function plainText(markdown: string): string {
+  return markdown
+    .split("\n")
+    .map((line) =>
+      line
+        .replace(/^#{1,6}\s+/, "")
+        .replace(/^>\s?/, "")
+        .replace(/^[-*]\s+/, "")
+        .replace(/\*\*(.+?)\*\*/g, "$1")
+        .replace(/\[(.+?)\]\(.+?\)/g, "$1")
+        .trim(),
+    )
+    .filter(Boolean)
+    .join(" ");
+}
+
+const clip = (text: string, length: number) => (text.length > length ? `${text.slice(0, length).trimEnd()}…` : text);
