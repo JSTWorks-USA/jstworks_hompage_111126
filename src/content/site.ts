@@ -424,6 +424,8 @@ export type NewsItem = {
     height: number;
     fit?: "cover" | "contain";
     focus?: "center" | "right";
+    /** 글 보기에서 사진을 글 폭 가운데에 둡니다(기본은 왼쪽 정렬). 글 폭보다 작은 로고 등에 씁니다 */
+    align?: "center";
     /** 사진 왼쪽 가운데에 얹는 흰색 로고(가로형 SVG) */
     logo?: { src: string; alt: string; width: number; height: number };
   };
@@ -463,13 +465,15 @@ const NEWS_ITEMS: NewsItem[] = [
     kind: "소식",
     title: "미국 법인 설립",
     source: "JSTWorks",
-    // H&H USA 로고(검정 바탕). 원본(초록 바탕)은 assets/originals/news/ 에 있습니다. 잘리지 않게 통째로 보여 줍니다
+    // H&H USA 로고(흰 바탕 검정 로고, 파일 504×640). 글 보기에서는 가로 129px 로 작게, 가운데에 보여 줍니다.
+    // 목록 카드에서는 잘리지 않게 통째로 보여 줍니다. 원본은 assets/originals/news/ 에 있습니다
     cover: {
-      src: "/images/news/hh-usa-logo-black.webp",
+      src: "/images/news/hh-usa-logo.webp",
       width: 129,
-      height: 157,
+      height: 164,
       alt: "H&H USA 로고",
       fit: "contain",
+      align: "center",
     },
     // 본문은 src/content/news/us-corporation-founded.md 에 있습니다(이 단락은 파일이 없을 때만 보입니다).
     body: ["조슈아트리웍스가 미국 캘리포니아주 얼바인(Irvine)에 미국 현지 법인 H&H USA LLC를 설립했습니다."],

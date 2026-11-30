@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import type { NewsItem } from "@/content/site";
 import { NEWS_BODY_EN, NEWS_SUMMARY_EN } from "@/content/en";
 import { T, keepWords } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 import { ArticleBody, readArticleMarkdown } from "./article-body";
 import { NewsCover } from "./news-cover";
 import { ShareButton } from "./share-button";
@@ -62,7 +63,7 @@ export function ArticleContent({ item, heading = "h1" }: { item: NewsItem; headi
             height={item.cover.height}
             loading="eager"
             sizes={`(min-width: 800px) ${Math.min(item.cover.width, 720)}px, 100vw`}
-            className="block h-auto max-w-full rounded-lg"
+            className={cn("block h-auto max-w-full rounded-lg", item.cover.align === "center" && "mx-auto")}
           />
         ))}
 
