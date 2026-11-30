@@ -189,7 +189,7 @@ export const EN: Record<string, string> = {
   "서울경제TV": "Seoul Economic Network",
   "메디칼타임즈": "Medical Times",
   // 글 제목
-  "미국 법인 설립": "US Subsidiary Established",
+  "미국 법인 설립": "Joshua Tree Works Launches U.S. Subsidiary in Irvine, California",
   "“피규어가 이름 불러줘요”…조슈아트리웍스, 팬덤 굿즈 특허":
     "“The Figure Calls Your Name”: Joshua Tree Works Patents Fandom Goods",
   "아티스트 굿즈 특허 등록": "Artist Goods Patent Granted",
@@ -258,7 +258,6 @@ export const NEWS_BODY_EN: Record<number, string[]> = {
 };
 
 export const NEWS_SUMMARY_EN: Record<number, string> = {
-  7: "Joshua Tree Works has established its US subsidiary, H&H USA LLC, in Irvine, California. The subsidiary sells directly on major US channels such as Amazon, TikTok Shop, Shopify, and Etsy, manages the K-GANADA brand in the US, and helps Korean brands enter the American market—from export and customs to logistics and sales.",
   4: "Seoul Economic Network reported on Joshua Tree Works' fandom goods patents: figures verified by NFC that call the buyer by name and play birthday messages only for genuine owners. The first product, the smart audio toy Gentle Vox (K-GANADA edition), is set to launch in the US in 2027 through Amazon and pop-culture retailers such as Hot Topic and BoxLunch.",
   2: "Medical Times reported the first US export of Samik Pharmaceutical's premium pitcher-type water purifier, YORIEN Chablis. Joshua Tree Works is the exclusive US sales and marketing partner, starting with Amazon and expanding step by step to premium kitchen retailers.",
 };
