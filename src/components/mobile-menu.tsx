@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LanguageToggle } from "./language-toggle";
 import { TreeMark } from "./logo";
-import { NAV_ITEMS } from "./site-nav";
+import { RollNav } from "./roll-nav";
 import { useT } from "@/lib/language";
 
 const EASE_OUT = [0.19, 1, 0.22, 1] as const;
@@ -145,36 +145,9 @@ export function MobileMenu({ onDark = false, className }: { onDark?: boolean; cl
               </div>
             </div>
 
-            {/* 메뉴 항목: 화면 가운데에 세로로 */}
+            {/* 메뉴 항목: 화면 가운데에 세로로. 글자가 굴러가는 효과는 RollNav(roll-nav.tsx) */}
             <nav aria-label={t("주 메뉴")} className="flex flex-1 items-center justify-center pb-16">
-              <ul className="m-0 flex list-none flex-col items-center gap-2 p-0">
-                {NAV_ITEMS.map((item, i) => {
-                  const active =
-                    item.href === "/"
-                      ? pathname === "/"
-                      : pathname === item.href || pathname.startsWith(`${item.href}/`);
-                  return (
-                    <motion.li
-                      key={item.href}
-                      initial={reduceMotion ? false : { opacity: 0, x: -16 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.3, delay: reduceMotion ? 0 : 0.12 + i * 0.05, ease: EASE_OUT }}
-                    >
-                      <Link
-                        href={item.href}
-                        aria-current={active ? "page" : undefined}
-                        onClick={() => setOpen(false)}
-                        className={cn(
-                          "inline-flex min-h-14 items-center px-6 text-[2rem] leading-none font-bold tracking-tight no-underline transition-colors",
-                          active ? "text-primary" : "text-foreground hover:text-primary",
-                        )}
-                      >
-                        {item.label}
-                      </Link>
-                    </motion.li>
-                  );
-                })}
-              </ul>
+              <RollNav pathname={pathname} reduceMotion={Boolean(reduceMotion)} onNavigate={() => setOpen(false)} />
             </nav>
           </motion.div>
         )}
