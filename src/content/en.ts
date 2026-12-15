@@ -80,7 +80,7 @@ export const EN: Record<string, string> = {
   "길용준": "Steven Ghill",
   "박재모": "Jamssi Park",
   "이주황": "Chris Lee",
-  "윤정원": "Jeongwon Yoon",
+  "윤정원": "V Yoon",
   "김종효": "John Kim",
   "김진욱": "James Kim",
   // 직함 — 확인
