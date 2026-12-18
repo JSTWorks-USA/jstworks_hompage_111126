@@ -6,6 +6,7 @@ import { NEWS_BODY_EN, NEWS_SUMMARY_EN } from "@/content/en";
 import { T, keepWords } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { ArticleBody, readArticleMarkdown } from "./article-body";
+import { CoverFan } from "./cover-fan";
 import { NewsCover } from "./news-cover";
 import { ShareButton } from "./share-button";
 
@@ -47,7 +48,10 @@ export function ArticleContent({ item, heading = "h1" }: { item: NewsItem; headi
       {/* 사진은 원래 크기 기준으로 보여 줍니다: 글 폭보다 크면 폭에 맞춰 줄이고, 작으면 늘리지 않습니다.
           로고를 얹는 사진(cover.logo)은 로고 위치를 지키려고 칸 비율을 사진 비율에 맞춰 둡니다. */}
       {item.cover &&
-        (item.cover.logo ? (
+        (item.cover.sides ? (
+          // 대표 사진 양옆에 기울인 사진 2장(기업부설연구소 소식 등)
+          <CoverFan cover={{ ...item.cover, sides: item.cover.sides }} />
+        ) : item.cover.logo ? (
           <NewsCover
             item={item}
             eager

@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { SectionHeader } from "@/components/ui/section-header";
 import { LocalizedImage, Region } from "@/components/localized";
 import { Container, KeepTogether, PageHeader } from "@/components/site-ui";
+import { KContentSection } from "./k-content";
 import { BRANDS, BUSINESS_CATEGORIES, type Brand, type BusinessCategory } from "@/content/site";
 import { BusinessCategories } from "./business-categories";
 import { GentleVoxFlow } from "./gentle-vox-flow";
@@ -227,6 +228,8 @@ function EmptyCategory({ category }: { category: BusinessCategory }) {
 }
 
 function CategoryPanel({ category }: { category: BusinessCategory }) {
+  // K-Content: K-GANADA 유튜브 채널(배너·채널 정보·영상·쇼츠)
+  if (category === "K-Content") return <KContentSection />;
   const hasIp = category === GENTLE_VOX_CATEGORY;
   const brands = BRANDS.filter((brand) => brand.kCategory === category);
   if (!hasIp && brands.length === 0) return <EmptyCategory category={category} />;

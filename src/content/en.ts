@@ -194,13 +194,23 @@ export const EN: Record<string, string> = {
     "“The Figure Calls Your Name”: Joshua Tree Works Patents Fandom Goods",
   "아티스트 굿즈 특허 등록": "Artist Goods Patent Granted",
   "조슈아트리웍스, 아티스트 굿즈 특허를 등록했습니다": "Joshua Tree Works Registers Patent for Artist Merchandise",
-  "조슈아트리웍스, 기업부설연구소를 열었습니다": "Joshua Tree Works Opens Its Corporate R&D Center",
+  "조슈아트리웍스, 기업부설연구소 설립": "Joshua Tree Works Establishes Its Corporate R&D Center",
+  "조슈아트리웍스, 한국무역협회 회원사 등록": "Joshua Tree Works Joins the Korea International Trade Association",
+  "한국무역협회 회원증": "Korea International Trade Association membership certificate",
+  "조슈아트리웍스 기업부설연구소 명판": "Joshua Tree Works corporate R&D center nameplate",
+  "연구소의 3D 프린터": "3D printer at the R&D center",
   "삼익제약, 프리미엄 정수기 '요리엔 샤블리' 미국 첫 수출":
     "Samik Pharmaceutical Ships Premium Water Purifier 'YORIEN Chablis' to the US for the First Time",
   "K-GANADA™ 미국 상표 출원": "K-GANADA™ US Trademark Filed",
   // 대표 사진 설명(alt)
   "K-GANADA™ 로고": "K-GANADA™ logo",
   "H&H USA 로고": "H&H USA logo",
+  // Business > K-Content (K-GANADA 유튜브 채널)
+  "K-GANADA 유튜브 채널": "K-GANADA YouTube channel",
+  "구독하기": "Subscribe",
+  "동영상": "Videos",
+  "YouTube에서 보기": "Watch on YouTube",
+  "모두 보기": "View all",
   "특허증 제10-3012294호": "Patent Certificate No. 10-3012294",
   "밤하늘을 배경으로 횃불을 든 자유의 여신상과 옛 미국 문서": "The Statue of Liberty holding her torch against a night sky, with an old American document",
 
@@ -246,10 +256,14 @@ export const EN: Record<string, string> = {
  * Media 목록의 본문 앞부분도 이 글에서 가져옵니다(아래 요약 NEWS_SUMMARY_EN 은 쓰지 않음).
  */
 export const NEWS_BODY_EN: Record<number, string[]> = {
+  9: [
+    "On December 17, 2026, Joshua Tree Works received its trade business number from the Korea International Trade Association (KITA) and was registered as a member company.",
+    "Following the establishment of our corporate R&D center last month, we can now export the products we develop ourselves under our own name.",
+  ],
   8: [
-    "Joshua Tree Works has been officially recognized for its corporate research and development center.",
-    "Until now, we have focused on bringing great K-culture products to the world. With our new R&D center, we will go further and create K-culture experiences the world has never seen.",
-    "Until the stories of Korea become part of everyday life around the world, Joshua Tree Works will do its best to connect technology and culture.",
+    "On November 26, 2026, Joshua Tree Works was officially recognized by the Korea Industrial Technology Association (KOITA) for its corporate R&D center.",
+    "Until now, we have introduced great Korean products to the U.S. market. Now we are entering overseas markets with products we plan and develop ourselves.",
+    "The R&D center leads the development of our own products that combine K-culture IP with technology. We will put Korea's stories into our products and send them out to the world.",
   ],
   3: [
     "Joshua Tree Works has registered a patent for artist merchandise.",

@@ -319,7 +319,36 @@ export const PEOPLE: Person[] = [
 /* ──────────────────────────── 비즈니스 카테고리 ──────────────────────────── */
 
 /** Business 페이지 위쪽 카테고리 카드 순서. 카드를 누르면 그 카테고리의 자사 IP·타사 제품이 아래에 보입니다 */
-export const BUSINESS_CATEGORIES = ["K-Play", "K-Living", "K-Beauty", "K-Apparel", "K-Charm", "K-Food"] as const;
+/* ──────────────────────────── K-Content: K-GANADA 유튜브 채널 ──────────────────────────── */
+
+/**
+ * Business > K-Content 칸에 보이는 K-GANADA 유튜브 채널.
+ * 구독자 수·영상 수는 자동으로 바뀌지 않습니다(2026.12 기준). 늘면 여기 숫자를 고쳐 주세요.
+ * 영상·쇼츠는 영상 주소의 v= 뒤 값(또는 /shorts/ 뒤 값)을 id 에 넣으면 됩니다. 쇼츠는 앞에서부터 6개(3개씩 2줄)까지 보입니다.
+ */
+export const K_GANADA_CHANNEL = {
+  name: "K-GANADA",
+  handle: "@KGanada",
+  url: "https://www.youtube.com/@KGanada",
+  subscribers: 111,
+  videos: 27,
+  description: "Korean words, culture & everyday life they don't teach you in textbooks.",
+  /** 프로필 사진(원형으로 잘라 보여 줍니다). 원본은 assets/originals/business/ */
+  avatar: { src: "/images/business/k-ganada-youtube-avatar.webp", width: 160, height: 160 },
+  /** 대표 영상 */
+  featured: { id: "DKVc0edyAjo", title: "Go to work! again today", date: "2026.08.10" },
+  /** 쇼츠 (최신순) */
+  shorts: [
+    { id: "FUbi-6IiJec", title: "Quick Meetings Be Like: 💀 | \"Fifteen minutes, tops.\"" },
+    { id: "cl7TadbGl2I", title: "Office Thermostat Wars Be Like: 💀 | someone is dying." },
+    { id: "bQ0sErDKtHs", title: "Weekend Work Calls Be Like: 💀 | \"Just one quick thing.\"" },
+    { id: "8mOBjhcrCFk", title: "Leaving Your Stuff At The Office Be Like: 💀 | \"I'll bring it right back\" (they never do)" },
+    { id: "uUG55wJrwC4", title: "Trying To Find A Meeting Room Be Like: 💀 | Every room is \"in use.\" Nobody is meeting" },
+    { id: "iMiLwNWtXoc", title: "Credit-Stealing Managers Be Like: 💀 | \"Thanks!\"" },
+  ],
+};
+
+export const BUSINESS_CATEGORIES = ["K-Play", "K-Living", "K-Beauty", "K-Apparel", "K-Charm", "K-Food", "K-Content"] as const;
 export type BusinessCategory = (typeof BUSINESS_CATEGORIES)[number];
 
 /* ──────────────────────────── 독점 판권 브랜드 ──────────────────────────── */
@@ -428,6 +457,11 @@ export type NewsItem = {
     align?: "center";
     /** 사진 왼쪽 가운데에 얹는 흰색 로고(가로형 SVG) */
     logo?: { src: string; alt: string; width: number; height: number };
+    /**
+     * 글 보기에서 대표 사진 양옆에 기울여 겹쳐 놓는 사진 2장 [왼쪽, 오른쪽].
+     * 왼쪽은 왼쪽으로 20도, 오른쪽은 오른쪽으로 30도 기울고, 대표 사진보다 조금 작게 뒤에 놓입니다(목록 카드에는 대표 사진만).
+     */
+    sides?: [{ src: string; alt: string }, { src: string; alt: string }];
   };
   /** 원문 링크 (보도) */
   href?: string;
@@ -436,25 +470,51 @@ export type NewsItem = {
 /** 작성 순서는 상관없습니다. 화면에는 아래 NEWS(날짜순)를 씁니다. */
 const NEWS_ITEMS: NewsItem[] = [
   {
+    // 한국무역협회 회원증 발급일(2026.12.17). 영어 본문은 en.ts 의 NEWS_BODY_EN[9] 에 있습니다. 회원증 원본은 assets/originals/certificates/
+    id: 9,
+    slug: "kita-membership",
+    date: "2026.12.17",
+    kind: "소식",
+    title: "조슈아트리웍스, 한국무역협회 회원사 등록",
+    source: "JSTWorks",
+    cover: {
+      src: "/images/certificates/kita-membership.webp",
+      width: 283,
+      height: 401,
+      alt: "한국무역협회 회원증",
+      fit: "contain",
+      align: "center",
+    },
+    body: [
+      "조슈아트리웍스가 2026년 12월 17일 한국무역협회(KITA)로부터 무역업고유번호를 받고 회원사로 등록되었습니다.",
+      "지난달 기업부설연구소를 세운 데 이어, 이제 직접 개발한 제품을 우리 이름으로 해외에 수출할 수 있게 되었습니다.",
+    ],
+  },
+  {
     // 기업부설연구소 인정서 발급일(2026.11.26). 사진은 About 페이지 "기업부설연구소" 카드와 같은 인정서입니다.
     // 영어 본문은 en.ts 의 NEWS_BODY_EN[8] 에 있습니다.
     id: 8,
     slug: "research-institute-opened",
     date: "2026.11.26",
     kind: "소식",
-    title: "조슈아트리웍스, 기업부설연구소를 열었습니다",
+    title: "조슈아트리웍스, 기업부설연구소 설립",
     source: "JSTWorks",
+    // 가운데 인정서, 양옆에 연구소 사진(연구소 명판·3D 프린터). 사진 원본은 assets/originals/news/
     cover: {
       src: "/images/certificates/research-institute-recognition.webp",
       width: 283,
       height: 400,
       alt: "기업부설연구소 인정서",
       fit: "contain",
+      sides: [
+        { src: "/images/news/research-lab-nameplate-close.webp", alt: "조슈아트리웍스 기업부설연구소 명판" },
+        { src: "/images/news/research-lab-3d-printer.webp", alt: "연구소의 3D 프린터" },
+      ],
     },
     body: [
-      "조슈아트리웍스가 기업부설연구소 인정을 받았습니다.",
-      "지금까지는 좋은 K-컬처 상품을 세계에 알리는 데 힘써 왔습니다. 이제는 연구소와 함께 세상에 없던 K-컬처 경험을 직접 만들어 가겠습니다.",
-      "한국의 이야기가 담긴 제품이 누군가의 일상이 될 때까지, 조슈아트리웍스는 기술과 문화를 잇는 일에 최선을 다하겠습니다.",
+      "조슈아트리웍스가 2026년 11월 26일 한국산업기술진흥협회로부터 기업부설연구소 인정을 받았습니다.",
+      "그동안 한국의 좋은 상품을 미국 시장에 소개해 왔다면, 이제는 우리가 직접 기획하고 개발한 제품으로 해외 시장에 나섭니다.",
+      "연구소는 K-컬처 IP와 기술을 결합한 자체 제품 개발을 맡습니다. 한국의 이야기를 제품에 담아 세계로 내보내겠습니다.",
     ],
   },
   {

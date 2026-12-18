@@ -66,6 +66,10 @@ const buttonVariants = cva(
         tile:
           "rounded-xl border border-border bg-background text-foreground " +
           "hover:border-primary/40 aria-pressed:border-primary aria-pressed:bg-primary/5 aria-pressed:text-primary",
+
+        // Media: 사진(영상 썸네일 등) 전체가 누르는 영역인 버튼. 모양은 안의 사진이 정하고, 누를 때 줄어들지 않습니다
+        media:
+          "group rounded-[inherit] bg-transparent p-0 active:scale-100 focus-visible:ring-offset-0",
       },
       size: {
         sm:      "h-8 px-4 text-xs rounded-lg",
@@ -86,6 +90,8 @@ const buttonVariants = cva(
         tile:    "h-auto w-full flex-col gap-3 px-2 py-4 text-sm md:px-3 md:py-6 md:text-base",
         // 문장 안에 놓이는 글자 링크(variant="link" 와 함께): 글줄에 맞춰 두고, 위아래로만 누르는 영역을 넓힙니다(약 44px)
         inline:  "h-auto p-0 -my-[0.6875rem] py-[0.6875rem] align-baseline text-[0.9375rem] font-medium",
+        // 부모 칸을 꽉 채우는 크기(영상 썸네일 버튼 등)
+        fill:    "absolute inset-0 size-full",
       },
     },
     defaultVariants: {

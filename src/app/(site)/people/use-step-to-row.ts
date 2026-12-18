@@ -43,7 +43,9 @@ function useIsMobile(): boolean {
  * People: 일정 거리(THRESHOLD) 이상 스크롤하면 그 방향 다음 사람 줄의 세로 가운데로 한 번에 옮깁니다.
  *
  * - 휠·트랙패드: 페이지가 한 칸씩 움직이지 않습니다. 스크롤 양을 모았다가 기준을 넘으면 다음 사람으로 부드럽게 옮깁니다.
- * - 터치·키보드·스크롤바: 평소처럼 움직이고, 멈췄을 때 기준보다 덜 움직였으면 지금 사람으로 되돌리고, 넘었으면 다음 사람으로 맞춥니다.
+ * - 키보드: ↓·PageDown·Space 는 다음 사람, ↑·PageUp·Shift+Space 는 이전 사람으로 한 번에 옮깁니다(한 번 누르면 한 사람).
+ *   첫 사람 위·마지막 사람 아래에서는 평소처럼 스크롤합니다. 글 입력 칸에서 누른 키는 건드리지 않습니다.
+ * - 터치·스크롤바: 평소처럼 움직이고, 멈췄을 때 기준보다 덜 움직였으면 지금 사람으로 되돌리고, 넘었으면 다음 사람으로 맞춥니다.
  * - 첫 사람 위(We are)·마지막 사람 아래(바닥글)로는 붙잡지 않고 평소처럼 스크롤합니다.
  * - 움직임 줄이기 설정을 켠 사람에게는 동작하지 않습니다(평소 스크롤).
  * - 휴대폰 화면(767px 이하)에서도 동작하지 않습니다(평소 스크롤). 창 폭이 바뀌면 바로 켜고 끕니다.
@@ -176,7 +178,42 @@ export function useStepToRow(listRef: RefObject<HTMLElement | null>) {
       }
     };
 
-    /* ── 터치·키보드·스크롤바: 멈춘 뒤 움직인 거리로 판단 ── */
+    /* ── 키보드: 누른 방향으로 한 사람씩 ── */
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.target as HTMLElement | null;
+      // 글 입력 칸·선택 상자에서는 키가 원래 하는 일을 그대로 둡니다
+      if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+      let dir = 0;
+      if (event.key === "ArrowDown" || event.key === "PageDown") dir = 1;
+      else if (event.key === "ArrowUp" || event.key === "PageUp") dir = -1;
+      else if (event.key === " ") {
+        // Space 는 버튼·링크를 누르는 키이기도 하므로, 그 위에 초점이 없을 때만 씁니다
+        if (target?.closest("button, a, [role='button']")) return;
+        dir = event.shiftKey ? -1 : 1;
+      } else return;
+
+      // 키를 누르고 있는 동안(자동 반복) 옮기는 중이면 한 사람씩만 넘어가도록 잠시 기다립니다
+      const now = performance.now();
+      if (event.repeat && now < lockUntil) {
+        event.preventDefault();
+        return;
+      }
+      gesture = false;
+      window.clearTimeout(timer);
+      verifyCurrent();
+      const next = targetFor(dir);
+      if (next === null) {
+        // 첫 사람 위·마지막 사람 아래: 평소 스크롤
+        current = null;
+        return;
+      }
+      event.preventDefault();
+      acc = 0;
+      moveTo(next);
+    };
+
+    /* ── 터치·스크롤바: 멈춘 뒤 움직인 거리로 판단 ── */
     function finishGesture() {
       if (!gesture) return;
       const wait = 180 - (performance.now() - inputAt);
@@ -216,6 +253,8 @@ export function useStepToRow(listRef: RefObject<HTMLElement | null>) {
     }
     const onGestureInput = (event: Event) => {
       if (event.type === "keydown") {
+        // ↑↓·PageUp/Down·Space 는 onKeyDown 이 한 사람씩 옮깁니다. Home·End(맨 위·맨 아래)만 여기서 받습니다
+        if (event.defaultPrevented) return;
         const key = (event as KeyboardEvent).key;
         if (!["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].includes(key)) return;
       }
@@ -236,6 +275,7 @@ export function useStepToRow(listRef: RefObject<HTMLElement | null>) {
     };
 
     window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("keydown", onKeyDown);
     const inputs = ["touchstart", "keydown", "pointerdown"] as const;
     inputs.forEach((type) => window.addEventListener(type, onGestureInput, { passive: true }));
     window.addEventListener("pointerup", onPointerUp, { passive: true });
@@ -246,6 +286,7 @@ export function useStepToRow(listRef: RefObject<HTMLElement | null>) {
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("keydown", onKeyDown);
       inputs.forEach((type) => window.removeEventListener(type, onGestureInput));
       window.removeEventListener("pointerup", onPointerUp);
       if (hasScrollEnd) window.removeEventListener("scrollend", onScrollEnd);

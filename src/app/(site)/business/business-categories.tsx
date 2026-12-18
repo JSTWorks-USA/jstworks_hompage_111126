@@ -53,7 +53,7 @@ export function BusinessCategories({ panels }: { panels: Record<BusinessCategory
     <>
       <section aria-label={t("비즈니스 카테고리")}>
         <Container className="pt-(--section-pad) pb-8 md:pt-12 md:pb-12">
-          <div role="group" aria-label={t("카테고리")} className="grid grid-cols-3 gap-3 md:grid-cols-6 md:gap-4">
+          <div role="group" aria-label={t("카테고리")} className="grid grid-cols-4 gap-2 md:grid-cols-7 md:gap-4">
             {BUSINESS_CATEGORIES.map((category) => (
               <Button
                 key={category}

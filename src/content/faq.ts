@@ -33,7 +33,7 @@ export const FAQ: { question: string; answer: string }[] = [
   {
     question: "어떤 제품 분야를 다루나요?",
     answer:
-      "K-Play, K-Living, K-Beauty, K-Apparel, K-Charm, K-Food 여섯 분야로 사업을 소개합니다. 지금 진행 중인 제품은 K-Play의 젠틀복스, K-Living의 요리엔 정수기, K-Beauty의 제오니스·제우스 III입니다.",
+      "K-Play, K-Living, K-Beauty, K-Apparel, K-Charm, K-Food, K-Content 일곱 분야로 사업을 소개합니다. 지금 진행 중인 제품은 K-Play의 젠틀복스, K-Living의 요리엔 정수기, K-Beauty의 제오니스·제우스 III입니다.",
   },
   {
     question: "연락은 어떻게 하나요?",

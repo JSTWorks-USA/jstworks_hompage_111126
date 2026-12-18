@@ -52,6 +52,15 @@ const PATHS: Record<BusinessCategory, React.ReactNode> = {
       <path d="M9 9c-.8-.9.8-2.1 0-3M12 9c-.8-.9.8-2.1 0-3M15 9c-.8-.9.8-2.1 0-3" />
     </>
   ),
+  // 재생 버튼이 있는 화면 (드라마·음악·영상 콘텐츠)
+  "K-Content": (
+    <>
+      <rect x="2.75" y="4.25" width="18.5" height="12.5" rx="2" />
+      {/* 재생 삼각형은 안쪽도 선과 같은 색으로 채웁니다 */}
+      <path d="M10.25 8.1v4.8l4.1-2.4z" fill="currentColor" />
+      <path d="M8.5 20.25h7M12 16.75v3.5" />
+    </>
+  ),
 };
 
 export function CategoryIcon({ category, ...props }: { category: BusinessCategory } & SVGProps<SVGSVGElement>) {
